@@ -2,8 +2,20 @@ from langgraph.graph import START, END, StateGraph
 from langchain_groq import ChatGroq
 from dotenv import load_dotenv
 from typing import TypedDict
+from fastapi import FastAPI
+
+
+
 
 load_dotenv()
+
+app = FastAPI()
+
+
+llm = ChatGroq(
+    model = "openai/gpt-oss-20b"
+)
+
 
 class Bot(TypedDict):
     message: str
@@ -11,7 +23,12 @@ class Bot(TypedDict):
 
 def AI(state: Bot):
     msg = state["message"]
-    return { "response":"user: "+ msg}
+    result = llm.invoke(msg)
+
+    return {
+        "response": result.content
+    }
+
 
 build = StateGraph(Bot)
 
@@ -20,13 +37,16 @@ build.add_edge(START, "AI")
 build.add_edge("AI", END)
 
 
-app = build.compile()
+graph = build.compile()
 
-llm = ChatGroq(
-    model = "openai/gpt-oss-20b"
-)
-while True:
-    message = input("enter msg:")
-    result = llm.invoke(message)
-    print("LLM:",result.content)
+
+
+
+@app.post("/")
+def chat(message: str):
+    result = graph.invoke({
+        "message": message
+    })
+
+    return{ "response": result["response"] }
 
