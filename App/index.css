@@ -58,17 +58,27 @@ hr {
     height: 400px;
 
 
+
 }
 .hii {
-    padding-left: 880px;
-    border-radius: 12px;
+    padding: 10px 15px;
+    border-radius: 20px 0px 20px 20px;
+    height: auto;
+    color: white;  
     background-color:rgb(64, 60, 95);
-    height: 5vh;
-    border-width: 20px;
-}
+    margin-left: auto;
+    position: relative;
 
+
+}
    
 .hap {
     color: black;
     padding: 18px 12px;
+    border-radius: 20px 20px 20px 0px;
+    color: white;
+    background-color: rgb(64, 60, 95);
+    margin-right: auto;
+    position: relative;
+
 }
