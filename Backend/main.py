@@ -51,7 +51,7 @@ graph = build.compile()
 
 
 
-@app.post("/")
+@app.post("/chat")
 async def home(request: Request):
 
     data = await request.json()
