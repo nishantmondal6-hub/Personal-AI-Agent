@@ -2,6 +2,7 @@
 <p>This project is created using fastapi+html</p>
 
 <h2>Here is the link for that:</h2>
+https://personal-ai-agent-rexb.vercel.app/
 <p src="personal-ai-agent-rexb.vercel.app/"></p>
 <h1>Cool AI Bot functions:</h1>
 <p>It is a normal AI Chat Bot that replys to our questions.</p>
