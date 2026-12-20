@@ -58,25 +58,25 @@ hr {
     height: 400px;
     overflow-y: auto;
 }
+.msg {
+    max-width: 70%;
+    width: fit-content;
+    padding: 15px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    box-sizing: border-box;
+}
 .hii {
-    padding: 10px 15px;
     border-radius: 20px 0px 20px 20px;
-    height: auto;
     color: white;  
     background-color:rgb(64, 60, 95);
     margin-left: auto;
-    position: relative;
-    width: fit-content;
 
 }
    
 .hap {
-    color: black;
-    padding: 18px 12px;
     border-radius: 20px 20px 20px 0px;
     color: white;
     background-color: rgb(64, 60, 95);
     margin-right: auto;
-    position: relative;
-
 }

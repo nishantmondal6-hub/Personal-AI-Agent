@@ -1,7 +1,7 @@
 const sendbtn = document.getElementById("btn");
 const inputmsg = document.getElementById("text");
 const chatbox = document.querySelector(".chat-container");
-const greet = document.getElementById("hui");
+
 
 function hello(text,hii) {
     const msgbox = document.createElement("div");
@@ -18,19 +18,41 @@ function send() {
 
     hello(msg, "hii");
 
+    aires(msg);
+
     inputmsg.value = "";
 }
 
 
-text.addEventListener("keypress",function(e) {
+inputmsg.addEventListener("keypress",function(e) {
     if (e.key === "Enter") {
         send();
+
     } 
 
-}) 
-document.querySelector(".chat").addEventListener("mousedown", (event) => {
-    if (event.button === 0 && event.target === sendbtn) {
-        send()
-    }
 });
+sendbtn.addEventListener("click", send);
+
+
+async function aires(msg) {
+    const response = await fetch("http://127.0.0.1:8000", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+
+        },
+
+        body: JSON.stringify({
+
+            message: msg
+        })
+    });
+    
+    const data = await response.json();
+    
+   hello(data.response, "hap");
+}
+
+
+
 
